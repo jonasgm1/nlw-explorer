@@ -7,95 +7,241 @@
 :root {
   --bg: #09090a;
   --surface: #18181b;
+  --surface-2: #202024;
   --border: #27272a;
+  --text: #ffffff;
   --text-muted: #a1a1aa;
   --primary: #8b5cf6;
   --primary-light: #a78bfa;
+  --primary-dark: #6d28d9;
+  --danger: #f43f5e;
+
+  --cell: 64px;
+  --gap: 24px;
+  --head: 64px;
+  --page-x: 48px;
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
   background-color: var(--bg);
-  color: white;
-  font-family: "Inter", sans-serif;
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
 }
 
-/* Cabeçalho fixo no topo */
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 2;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  width: 100%;
-  padding: 48px;
-  background-color: var(--bg);
+main {
+  flex: 1;
 }
 
-button {
-  display: flex;
+/* ------------------------------ Botões --------------------------------- */
+
+.btn {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
 
   padding: 16px 24px;
   border: 1px solid var(--primary);
   border-radius: 8px;
   background-color: transparent;
-  color: white;
+  color: var(--text);
   cursor: pointer;
 
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 125%;
-
+  font: 600 16px/125% "Inter", system-ui, sans-serif;
   transition: background-color 0.2s, border-color 0.2s;
 }
 
-button:hover {
+.btn:hover {
   background-color: var(--surface);
   border-color: var(--primary-light);
 }
 
-button:focus-visible,
-input:focus-visible {
+.btn-ghost {
+  border-color: var(--border);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-danger {
+  border-color: transparent;
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  border-color: var(--danger);
+  background-color: transparent;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link:hover,
+.footer a:hover {
+  color: var(--primary-light);
+}
+
+:focus-visible {
   outline: 2px solid var(--primary-light);
   outline-offset: 2px;
 }
 
-/* Tabela de hábitos */
+/* ----------------------------- Cabeçalho ------------------------------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 40px var(--page-x) 24px;
+  background-color: var(--bg);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ------------------------------ Resumo --------------------------------- */
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+
+  margin: 16px var(--page-x) 0;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.summary-date {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.summary-text {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.progress {
+  flex: 0 1 280px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary-light));
+  transition: width 0.4s ease;
+}
+
+/* --------------------------- Tabela de hábitos ------------------------- */
+
+.board {
+  overflow-x: auto;
+  padding: 32px var(--page-x) 48px;
+  scrollbar-color: var(--border) transparent;
+}
+
 #form-habits {
   display: flex;
   width: fit-content;
-  padding: 182px 48px 48px;
 }
 
 .habits {
   position: sticky;
-  left: 0;
+  left: calc(var(--page-x) * -1);
   z-index: 1;
 
+  margin-left: calc(var(--page-x) * -1);
+  padding: 0 24px 0 var(--page-x);
+  background: linear-gradient(90deg, var(--bg) 85%, transparent);
+}
+
+.habit-list,
+.day {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--gap);
+}
 
-  margin-top: 49px;
-  padding-right: 32px;
-  background-color: var(--bg);
+.column-head {
+  height: var(--head);
+  margin-bottom: var(--gap);
+}
+
+/* Na coluna do dia o espaço já vem do gap do flex */
+.day .column-head {
+  margin-bottom: 0;
 }
 
 .habit {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 64px;
-  height: 64px;
+  width: var(--cell);
+  height: var(--cell);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+
   font-size: 32px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.habit:hover {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.streak {
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+
+  font: 500 11px/1.2 "Roboto Mono", monospace;
+  color: #fdba74;
 }
 
 .days {
@@ -103,69 +249,308 @@ input:focus-visible {
   gap: 48px;
 }
 
-.day {
+.day-head {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.day div {
-  margin-bottom: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
 
   font-family: "Roboto Mono", monospace;
-  font-size: 20px;
-  line-height: 125%;
   color: var(--text-muted);
-  text-align: center;
 }
 
-input {
+.weekday {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.date {
+  font-size: 20px;
+  line-height: 125%;
+}
+
+.is-today .day-head {
+  color: var(--primary-light);
+}
+
+.is-today .date {
+  font-weight: 500;
+}
+
+.remove-day {
+  position: absolute;
+  top: 0;
+  right: -6px;
+
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.day:hover .remove-day,
+.remove-day:focus-visible {
+  opacity: 1;
+}
+
+.remove-day:hover {
+  color: var(--danger);
+}
+
+.day input {
   appearance: none;
   -webkit-appearance: none;
 
-  width: 64px;
-  height: 64px;
-
+  width: var(--cell);
+  height: var(--cell);
   border: 2px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
   cursor: pointer;
 
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
 }
 
-input:hover {
+.day input:hover {
   border-color: var(--primary);
 }
 
-input:checked {
+.day input:active {
+  transform: scale(0.94);
+}
+
+.day input:checked {
   background: var(--primary);
   border-color: var(--primary-light);
 }
 
-/* Telas pequenas: botão só com o ícone */
-@media (max-width: 570px) {
-  header {
-    padding: 24px;
+.empty {
+  max-width: 360px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  line-height: 150%;
+}
+
+.empty-title {
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ------------------------------ Rodapé --------------------------------- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  padding: 24px var(--page-x);
+  border-top: 1px solid var(--border);
+
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.backup {
+  display: flex;
+  gap: 24px;
+}
+
+.footer a {
+  color: var(--text);
+}
+
+/* ------------------------------ Diálogo -------------------------------- */
+
+dialog {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(2px);
+}
+
+dialog h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.field-emoji {
+  flex: 0 0 72px;
+}
+
+.field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px "Inter", system-ui, sans-serif;
+}
+
+.field-emoji input {
+  text-align: center;
+  font-size: 24px;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.suggestions button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.suggestions button:hover {
+  border-color: var(--primary);
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.dialog-actions .btn {
+  padding: 12px 18px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* ------------------------------- Toast --------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 10;
+
+  padding: 14px 20px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* -------------------------- Telas pequenas ----------------------------- */
+
+@media (max-width: 640px) {
+  :root {
+    --page-x: 20px;
+    --cell: 52px;
+    --gap: 18px;
   }
 
-  header > img {
+  .topbar {
+    padding-top: 24px;
+    padding-bottom: 16px;
+  }
+
+  .logo {
     width: 110px;
   }
 
-  button span {
+  .btn .label {
     display: none;
   }
 
-  #form-habits {
-    padding: 140px 24px 24px;
+  .btn {
+    padding: 14px 16px;
   }
 
-  .habits {
-    padding-right: 16px;
+  .summary {
+    padding: 16px;
+  }
+
+  .progress {
+    flex-basis: 100%;
+  }
+
+  .habit {
+    font-size: 26px;
   }
 
   .days {
-    gap: 24px;
+    gap: 20px;
+  }
+
+  .remove-day {
+    opacity: 1;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

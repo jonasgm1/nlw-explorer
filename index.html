@@ -2,9 +2,9 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Habits: rastreie seus hábitos diários. Projeto da trilha Explorer do NLW Setup." />
+    <meta name="description" content="Habits: crie seus próprios hábitos, marque o que cumpriu a cada dia e acompanhe suas sequências." />
+    <meta name="theme-color" content="#09090a" />
     <title>Habits</title>
 
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -12,34 +12,102 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Roboto+Mono:wght@400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="./Style.css" />
   </head>
   <body>
-    <header>
-      <img src="./assets/logo.svg" alt="Logo do aplicativo Habits" />
-      <button type="button">
-        <img src="./assets/plus.svg" alt="" aria-hidden="true" />
-        <span>Registrar o meu dia</span>
-      </button>
+    <header class="topbar">
+      <img class="logo" src="./assets/logo.svg" alt="Habits" />
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="new-habit">
+          <span aria-hidden="true">✨</span>
+          <span class="label">Novo hábito</span>
+        </button>
+        <button type="button" class="btn" id="register-day">
+          <img src="./assets/plus.svg" alt="" aria-hidden="true" />
+          <span class="label">Registrar o meu dia</span>
+        </button>
+      </div>
     </header>
 
-    <form id="form-habits">
-      <div class="habits">
-        <div class="habit" data-name="run" title="Correr" role="img" aria-label="Correr">🏃🏽‍♂️</div>
-        <div class="habit" data-name="water" title="Beber água" role="img" aria-label="Beber água">💧</div>
-        <div class="habit" data-name="food" title="Comer bem" role="img" aria-label="Comer bem">🍎</div>
-        <div class="habit" data-name="journal" title="Ler notícias" role="img" aria-label="Ler notícias">📰</div>
-        <div class="habit" data-name="takePills" title="Tomar remédios" role="img" aria-label="Tomar remédios">💊</div>
+    <main>
+      <section class="summary" aria-label="Resumo de hoje">
+        <div>
+          <p class="summary-date" id="today-label"></p>
+          <p class="summary-text" id="progress-text"></p>
+        </div>
+        <div
+          class="progress"
+          role="progressbar"
+          aria-label="Hábitos cumpridos hoje"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </section>
+
+      <section class="board" aria-label="Tabela de hábitos">
+        <form id="form-habits">
+          <div class="habits">
+            <div class="column-head" aria-hidden="true"></div>
+            <div id="habit-list" class="habit-list"></div>
+          </div>
+          <div class="days" id="days"></div>
+        </form>
+
+        <div class="empty" id="empty-state" hidden>
+          <p class="empty-title">Nenhum dia registrado ainda</p>
+          <p>Clique em <strong>Registrar o meu dia</strong> para começar a marcar seus hábitos.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="backup">
+        <button type="button" class="link" id="export-data">⬇️ Exportar backup</button>
+        <label class="link" for="import-file">⬆️ Importar backup</label>
+        <input type="file" id="import-file" accept="application/json,.json" hidden />
       </div>
+      <p>
+        Inspirado no NLW Setup da Rocketseat · desenvolvido por
+        <a href="https://github.com/jonasgm1" target="_blank" rel="noopener">@jonasgm1</a>
+      </p>
+    </footer>
 
-      <div class="days"></div>
-    </form>
+    <dialog id="habit-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" id="habit-form">
+        <h2 id="dialog-title">Novo hábito</h2>
 
-    <script src="https://cdn.jsdelivr.net/gh/maykbrito/libs/NLWSetup/source/NLWSetup.js"></script>
+        <div class="field-row">
+          <label class="field field-emoji">
+            <span>Ícone</span>
+            <input id="habit-emoji" name="emoji" required autocomplete="off" placeholder="🙂" />
+          </label>
+          <label class="field">
+            <span>Nome</span>
+            <input id="habit-name" name="name" required maxlength="40" autocomplete="off" placeholder="Ex.: Meditar" />
+          </label>
+        </div>
+
+        <div class="suggestions" id="emoji-suggestions" aria-label="Sugestões de ícone"></div>
+
+        <div class="dialog-actions">
+          <button type="submit" class="btn btn-danger" value="delete" id="delete-habit" formnovalidate>Excluir</button>
+          <span class="spacer"></span>
+          <button type="submit" class="btn btn-ghost" value="cancel" formnovalidate>Cancelar</button>
+          <button type="submit" class="btn btn-primary" value="save">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script src="./Script.js"></script>
   </body>
 </html>

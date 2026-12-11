@@ -1,77 +1,59 @@
 <h1 align="center"> Habits </h1>
 
 <p align="center">
-Projeto da trilha <strong>Explorer</strong> do NLW Setup, evento gratuito da Rocketseat para ensino de tecnologias web.
+Um rastreador de hábitos feito com HTML, CSS e JavaScript puro.<br/>
+Nasceu no NLW Setup (trilha Explorer) da Rocketseat e foi reescrito e ampliado como projeto próprio.
 </p>
 
 <p align="center">
-  <a href="#-tecnologias">Tecnologias</a>&nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="#-projeto">Projeto</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="#-funcionalidades">Funcionalidades</a>&nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="#-como-rodar">Como rodar</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="#-como-usar">Como usar</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="#-como-funciona-por-dentro">Por dentro</a>&nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="#-passo-a-passo-da-construção">Passo a passo</a>&nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="#-publicação-no-github-pages">Publicação</a>&nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="#-layout">Layout</a>&nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="#memo-licença">Licença</a>
+  <a href="#-próximas-ideias">Ideias</a>
 </p>
 
 <p align="center">
-  <img alt="License" src="https://img.shields.io/static/v1?label=license&message=MIT&color=49AA26&labelColor=000000">
+  <img alt="License" src="https://img.shields.io/static/v1?label=license&message=MIT&color=8B5CF6&labelColor=000000">
+  <img alt="Sem dependências" src="https://img.shields.io/static/v1?label=depend%C3%AAncias&message=nenhuma&color=8B5CF6&labelColor=000000">
 </p>
-
-<br>
 
 <p align="center">
-  <img alt="Projeto Habits" src="./assets/Cover.png" width="100%">
+  <img alt="Tela do Habits" src="./assets/Cover.png" width="100%">
 </p>
 
-## 🚀 Tecnologias
+🔗 **Acesse:** <https://jonasgm1.github.io/nlw-explorer/>
 
-- HTML e CSS
-- JavaScript
-- [NLWSetup.js](https://github.com/maykbrito/libs/tree/main/NLWSetup) (biblioteca que monta a tabela de hábitos)
-- `localStorage` do navegador
-- Git e GitHub (e GitHub Pages)
-- Figma
+## ✨ Funcionalidades
 
-## 💻 Projeto
+- **Hábitos personalizados:** crie, renomeie, troque o ícone ou exclua hábitos (com sugestões de emoji).
+- **Registro do dia:** uma coluna por dia, com dia da semana e data. O dia de hoje fica destacado.
+- **Sequência 🔥:** cada hábito mostra quantos dias seguidos você o cumpriu.
+- **Resumo de hoje:** data por extenso, quantos hábitos já foram cumpridos e barra de progresso.
+- **Remover um dia** registrado por engano (botão × no topo da coluna).
+- **Backup:** exporte seus dados para um arquivo `.json` e importe em outro navegador ou aparelho.
+- **Salvamento automático** no navegador (`localStorage`).
+- **Migração automática** dos dados da versão antiga (do NLW), sem perder nada.
+- **Responsivo** e **acessível**: navegação por teclado, foco visível, rótulos para leitores de tela e respeito à preferência de “reduzir movimento”.
+- **Sem dependências:** nenhuma biblioteca externa, só as fontes do Google Fonts.
 
-O Habits é um app para acompanhar hábitos diários. Você registra o dia de hoje, marca os hábitos que cumpriu e os dados ficam salvos no navegador, mesmo depois de fechar a página.
+### O que mudou em relação à versão do NLW
 
-Hábitos rastreados:
+| Versão do evento                                           | Esta versão                                       |
+| ---------------------------------------------------------- | ------------------------------------------------- |
+| Usava a biblioteca `NLWSetup.js` via CDN                   | Lógica própria em `Script.js`                     |
+| Datas sem ano (`MM-DD`): dezembro de 2025 e 2026 se misturavam | Datas completas (`AAAA-MM-DD`)                    |
+| Dia registrado sem nada marcado sumia ao recarregar        | Todo dia registrado fica salvo                    |
+| 5 hábitos fixos no HTML                                    | Hábitos criados, editados e excluídos pela tela   |
+| Avisos com `alert()`                                       | Notificações discretas (toast)                    |
+| Só a tabela                                                | Resumo do dia, progresso, sequências, backup      |
+| Rolagem lateral da página inteira                          | Só a tabela rola, com a coluna de ícones fixa     |
 
-| Ícone | Hábito         | `data-name` |
-| :---: | -------------- | ----------- |
-|  🏃🏽‍♂️  | Correr         | `run`       |
-|  💧   | Beber água     | `water`     |
-|  🍎   | Comer bem      | `food`      |
-|  📰   | Ler notícias   | `journal`   |
-|  💊   | Tomar remédios | `takePills` |
+O histórico completo está no [CHANGELOG](./CHANGELOG.md).
 
-### Funcionalidades
-
-- Botão **Registrar o meu dia** adiciona uma coluna com a data de hoje (`dd/mm`).
-- Avisa se o dia de hoje já foi registrado, sem duplicar a coluna.
-- Cada quadrado marcado fica roxo; os dados são salvos automaticamente.
-- Coluna de ícones fixa à esquerda ao rolar os dias para o lado.
-- Layout responsivo: em telas pequenas o botão mostra só o ícone ➕.
-
-### Estrutura de arquivos
-
-```
-nlw-explorer/
-├── assets/
-│   ├── Cover.png      # imagem de capa do README
-│   ├── favicon.svg    # ícone da aba do navegador
-│   ├── logo.svg       # logo "habits"
-│   └── plus.svg       # ícone do botão
-├── .vscode/           # configurações e extensões recomendadas do VS Code
-├── index.html         # estrutura da página
-├── Style.css          # estilos
-├── Script.js          # lógica (adicionar dia, salvar e carregar)
-└── README.md
-```
-
-## ▶️ Como rodar
+## 💻 Como rodar
 
 Não há nada para instalar: é um site estático.
 
@@ -87,141 +69,181 @@ Não há nada para instalar: é um site estático.
    cd nlw-explorer
    ```
 
-3. Abra o projeto de uma destas formas:
-   - **VS Code + Live Server:** abra a pasta no VS Code, instale a extensão recomendada *Live Server*, clique com o botão direito em `index.html` e escolha **Open with Live Server**.
-   - **Servidor do Python:** rode o comando abaixo e acesse <http://localhost:8000>.
+3. Suba um servidor local e acesse <http://localhost:8000>:
 
-     ```bash
-     python3 -m http.server 8000
-     ```
+   ```bash
+   python3 -m http.server 8000
+   ```
 
-   - **Direto no navegador:** dê dois cliques em `index.html`.
+   Outras opções: no VS Code, clique com o botão direito em `index.html` → **Open with Live Server**; ou dê dois cliques no `index.html`.
 
-> É preciso estar conectado à internet, porque as fontes (Google Fonts) e a biblioteca `NLWSetup.js` são carregadas por CDN.
+## 🧑‍💻 Como usar
+
+1. **Registre o dia:** clique em **Registrar o meu dia**. Aparece uma coluna com a data de hoje.
+2. **Marque os hábitos:** clique nos quadrados dos hábitos que você cumpriu. Eles ficam roxos e a barra de progresso enche.
+3. **Acompanhe a sequência:** o selo 🔥 ao lado do ícone mostra quantos dias seguidos você manteve o hábito. Passe o mouse no ícone para ver também o total de dias.
+4. **Crie um hábito:** clique em **✨ Novo hábito**, escolha um emoji (ou digite o seu), dê um nome e salve.
+5. **Edite ou exclua:** clique no ícone de um hábito para renomeá-lo, trocar o emoji ou excluí-lo.
+6. **Corrija um dia:** passe o mouse sobre a coluna e clique no **×** para removê-la.
+7. **Faça backup:** no rodapé, **Exportar backup** baixa um `.json`; **Importar backup** restaura esse arquivo (substitui os dados atuais).
+
+> Os dados ficam só no seu navegador. Se limpar os dados do site ou trocar de navegador, use o backup para levar seu histórico junto.
+
+## 🔍 Como funciona por dentro
+
+### Estrutura de arquivos
+
+```
+nlw-explorer/
+├── assets/
+│   ├── Cover.png      # captura de tela usada no README
+│   ├── favicon.svg    # ícone da aba do navegador
+│   ├── logo.svg       # logo "habits"
+│   └── plus.svg       # ícone do botão de registrar
+├── .vscode/           # configurações e extensões recomendadas do VS Code
+├── index.html         # estrutura da página e do diálogo de hábito
+├── Style.css          # estilos (variáveis, tabela, diálogo, toast, responsivo)
+├── Script.js          # toda a lógica do app
+├── CHANGELOG.md       # histórico de versões
+└── README.md
+```
+
+### Formato dos dados
+
+Tudo fica em `localStorage`, na chave `habits@v2`:
+
+```json
+{
+  "habits": [
+    { "id": "run", "emoji": "🏃🏽‍♂️", "name": "Correr" },
+    { "id": "meditar-mj3k2a", "emoji": "🧘", "name": "Meditar" }
+  ],
+  "entries": {
+    "2026-12-10": ["run"],
+    "2026-12-11": ["run", "meditar-mj3k2a"],
+    "2026-12-12": []
+  }
+}
+```
+
+- `habits`: a lista de hábitos, na ordem em que aparecem.
+- `entries`: cada dia registrado (`AAAA-MM-DD`) e os hábitos cumpridos nele. Um dia com lista vazia continua registrado.
+- O backup exportado tem exatamente esse formato.
+
+Se existir a chave antiga `NLWSetup@Habits` (formato `{ "run": ["12-11"] }`), ela é convertida na primeira vez que a página abre. Como o formato antigo não tinha ano, datas “no futuro” são consideradas do ano anterior.
+
+### Organização do `Script.js`
+
+| Bloco           | O que faz                                                                   |
+| --------------- | --------------------------------------------------------------------------- |
+| Datas           | `toKey`, `fromKey`, `addDays`: converte datas sem problemas de fuso horário |
+| Estado          | `loadState`, `saveState`, `isValidState`, `migrateLegacy`                   |
+| Estatísticas    | `currentStreak` (dias seguidos até hoje ou ontem) e `totalDone`             |
+| Renderização    | `renderHabits`, `renderDays`, `renderSummary`: redesenham a tela a partir do estado |
+| Ações           | registrar dia, marcar hábito, remover dia                                   |
+| Hábitos         | diálogo de criar, editar e excluir                                          |
+| Backup          | exportar e importar JSON                                                    |
+| Eventos         | liga os botões e usa *event delegation* no formulário                       |
+
+A regra é simples: **toda ação altera o `state`, salva e chama a renderização**. A tela nunca é a fonte da verdade.
 
 ## 🧭 Passo a passo da construção
 
-Roteiro para refazer o projeto do zero até a versão final.
+Roteiro para recriar o projeto do zero até esta versão.
 
-### 1. Preparar o ambiente
+### 1. Ambiente
 
 1. Instale o [VS Code](https://code.visualstudio.com/) e o [Git](https://git-scm.com/).
-2. Crie a pasta do projeto e, dentro dela, os arquivos `index.html`, `Style.css`, `Script.js` e a pasta `assets/`.
-3. (Opcional) Copie a pasta `.vscode/` deste repositório para ter as mesmas configurações (Prettier, tema Omni, Live Server).
-4. Baixe os ícones e o logo do [layout no Figma](https://www.figma.com/community/file/1195327109778210238) e salve em `assets/`.
+2. Crie a pasta com `index.html`, `Style.css`, `Script.js` e `assets/`.
+3. (Opcional) Copie a pasta `.vscode/` para ter as mesmas configurações (Prettier, tema Omni, Live Server).
+4. Baixe logo e ícones do [layout no Figma](https://www.figma.com/community/file/1195327109778210238).
 
-### 2. Estrutura HTML (`index.html`)
+### 2. HTML
 
-1. Crie o esqueleto com `!` + `Tab` no VS Code e mude o idioma para `lang="pt-BR"`.
-2. No `<head>`, importe as fontes **Inter** (600) e **Roboto Mono** (400) do Google Fonts, o favicon e o `Style.css`.
-3. No `<body>`, crie o `<header>` com o logo e o botão **Registrar o meu dia** (com o ícone `plus.svg`).
-4. Crie o `<form id="form-habits">` com:
-   - uma `div.habits` contendo uma `div.habit` por hábito, cada uma com um `data-name` único (`run`, `water`, ...);
-   - uma `div.days` vazia, que a biblioteca vai preencher com os dias.
-5. No fim do `<body>`, carregue a biblioteca e depois o seu script, nesta ordem:
+1. Esqueleto com `lang="pt-BR"`, fontes **Inter** e **Roboto Mono**, favicon e CSS.
+2. `header` com o logo e os botões **Novo hábito** e **Registrar o meu dia**.
+3. `section.summary` com a data, o texto de progresso e a barra (`role="progressbar"`).
+4. `section.board` com o `form#form-habits`: uma coluna `.habits` (lista dos ícones) e a `div#days` vazia, que o JavaScript preenche.
+5. `footer` com exportar/importar (o importar é um `<input type="file">` escondido, aberto por um `<label>`).
+6. `<dialog>` com um `<form method="dialog">` para criar/editar hábito. Cada botão tem um `value` (`save`, `cancel`, `delete`) que vira o `returnValue` do diálogo.
+7. Uma `div.toast` com `aria-live="polite"` para as notificações.
 
-   ```html
-   <script src="https://cdn.jsdelivr.net/gh/maykbrito/libs/NLWSetup/source/NLWSetup.js"></script>
-   <script src="./Script.js"></script>
-   ```
+### 3. CSS
 
-### 3. Estilos (`Style.css`)
+1. Reset e variáveis em `:root` (cores, tamanho da célula, espaçamentos).
+2. Header `position: sticky` no topo.
+3. A tabela rola só na horizontal (`.board { overflow-x: auto }`) e a coluna de ícones fica fixa com `position: sticky; left: ...`.
+4. Cabeçalho das colunas com altura fixa (`--head`) para os ícones ficarem alinhados às linhas de quadrados.
+5. Checkboxes viram quadrados com `appearance: none`, roxos quando `:checked`.
+6. Selo 🔥 com `position: absolute` no canto do ícone.
+7. Estilo do `dialog` e do `::backdrop`, toast com transição de opacidade.
+8. `@media (max-width: 640px)`: células menores, botões só com ícone.
+9. `@media (prefers-reduced-motion: reduce)`: desliga as animações.
 
-1. Faça o reset (`margin: 0`, `padding: 0`, `box-sizing: border-box`).
-2. Defina as cores como variáveis em `:root` (fundo `#09090a`, roxo `#8b5cf6`, etc.).
-3. Deixe o `header` fixo no topo (`position: fixed`) com `display: flex` e `justify-content: space-between`.
-4. Estilize o botão com borda roxa, `gap` entre ícone e texto, `cursor: pointer` e efeito de `:hover`.
-5. Coloque o formulário em `display: flex` com `padding-top` suficiente para não ficar embaixo do header.
-6. Empilhe os hábitos (`flex-direction: column`, `gap: 24px`) e deixe a coluna fixa com `position: sticky; left: 0`.
-7. Coloque os dias lado a lado (`.days { display: flex; gap: 48px }`) e use **Roboto Mono** na data.
-8. Transforme os checkboxes em quadrados: `appearance: none`, 64×64px, borda arredondada; e roxo quando `:checked`.
-9. Adicione a `@media (max-width: 570px)` para esconder o texto do botão e reduzir os espaçamentos.
+### 4. JavaScript
 
-### 4. Lógica (`Script.js`)
-
-1. Selecione o formulário e crie a instância da biblioteca:
-
-   ```js
-   const form = document.querySelector("#form-habits")
-   const nlwSetup = new NLWSetup(form)
-   ```
-
-2. No clique do botão, pegue a data de hoje no formato `dd/mm`, verifique se ela já existe e adicione:
-
-   ```js
-   const today = new Date().toLocaleDateString("pt-BR").slice(0, -5)
-   if (nlwSetup.dayExists(today)) return alert("Dia de hoje já adicionado. 🔴")
-   nlwSetup.addDay(today)
-   ```
-
-3. Sempre que algum quadrado mudar (evento `change` do form) e ao adicionar um dia, salve os dados:
-
-   ```js
-   localStorage.setItem("NLWSetup@Habits", JSON.stringify(nlwSetup.data))
-   ```
-
-4. Ao abrir a página, carregue o que estava salvo:
-
-   ```js
-   const data = JSON.parse(localStorage.getItem("NLWSetup@Habits")) || {}
-   nlwSetup.setData(data)
-   nlwSetup.load()
-   ```
+1. Funções de data trabalhando com `AAAA-MM-DD` em horário local.
+2. Um único objeto `state` carregado do `localStorage` (com validação e migração da versão antiga).
+3. Funções `render*` que montam a tela com `document.createElement` e `textContent` (nunca `innerHTML` com texto do usuário, para evitar injeção de HTML).
+4. Ações que alteram o `state`, chamam `saveState()` e redesenham.
+5. `currentStreak`: começa em hoje (ou ontem, se hoje ainda não foi marcado) e volta um dia por vez enquanto o hábito estiver feito.
+6. Diálogo: `showModal()` para abrir; no evento `close`, lê o `returnValue` e salva ou exclui.
+7. Backup: `Blob` + link temporário para baixar; `file.text()` + `JSON.parse` + validação para importar.
 
 ### 5. Testar
 
 1. Abra a página (veja [Como rodar](#-como-rodar)).
-2. Clique em **Registrar o meu dia**: deve aparecer a coluna com a data de hoje.
-3. Clique de novo: deve aparecer o aviso de dia já adicionado.
-4. Marque alguns quadrados e recarregue a página (`F5`): as marcações devem continuar lá.
-5. Diminua a janela (ou use o modo celular do DevTools, `F12`) e confira o layout responsivo.
-6. Para zerar os dados, rode no console do navegador: `localStorage.removeItem("NLWSetup@Habits")`.
+2. **Registrar o meu dia** cria a coluna de hoje; clicar de novo mostra o aviso “já está registrado”.
+3. Marque quadrados e recarregue (`F5`): tudo continua lá, inclusive um dia sem nada marcado.
+4. Crie, edite e exclua um hábito.
+5. Marque o mesmo hábito em dias seguidos e confira o 🔥.
+6. Exporte o backup, apague os dados e importe de volta.
+7. Teste no modo celular do DevTools (`F12`).
+8. Para zerar tudo, rode no console: `localStorage.removeItem("habits@v2")`.
 
-### 6. Versionar com Git
+### 6. Versionar
 
-1. Inicie o repositório e faça o primeiro commit:
+```bash
+git add .
+```
 
-   ```bash
-   git init
-   ```
+```bash
+git commit -m "Minha mensagem"
+```
 
-   ```bash
-   git add .
-   ```
-
-   ```bash
-   git commit -m "Projeto Habits"
-   ```
-
-2. Crie um repositório no GitHub, conecte e envie:
-
-   ```bash
-   git remote add origin https://github.com/SEU-USUARIO/nlw-explorer.git
-   ```
-
-   ```bash
-   git branch -M main
-   ```
-
-   ```bash
-   git push -u origin main
-   ```
+```bash
+git push
+```
 
 ## 🌐 Publicação no GitHub Pages
 
-1. No repositório do GitHub, vá em **Settings → Pages**.
+1. No GitHub, abra o repositório → **Settings → Pages**.
 2. Em **Build and deployment → Source**, escolha **Deploy from a branch**.
-3. Selecione a branch `main` e a pasta `/ (root)` e clique em **Save**.
-4. Em alguns minutos o site fica disponível em `https://SEU-USUARIO.github.io/nlw-explorer/` (neste repositório: <https://jonasgm1.github.io/nlw-explorer/>).
+3. Selecione a branch `main`, a pasta `/ (root)` e clique em **Save**.
+4. Em alguns minutos o site fica em `https://SEU-USUARIO.github.io/nlw-explorer/`.
 
-> Não é preciso criar nenhum arquivo em `.github/workflows/`: o próprio GitHub Pages cuida da publicação. Este repositório **não usa** workflows de GitHub Actions (veja `AGENTS.md`).
+> Não é preciso criar nenhum arquivo em `.github/workflows/`: o GitHub Pages publica sozinho. Este repositório **não usa** workflows do GitHub Actions (veja `AGENTS.md`).
 
-## 🔖 Layout
+## 💡 Próximas ideias
 
-Você pode visualizar o layout do projeto através [DESSE LINK](https://www.figma.com/community/file/1195327109778210238). É necessário ter conta no [Figma](https://figma.com) para acessá-lo.
+- Reordenar hábitos arrastando.
+- Mapa de calor do ano, no estilo do GitHub.
+- Marcar dias anteriores que não foram registrados.
+- Metas semanais (ex.: correr 3× por semana) em vez de diárias.
+- Instalar como app (PWA) e funcionar offline.
+- Tema claro.
+
+## 🚀 Tecnologias
+
+- HTML, CSS e JavaScript (sem frameworks nem bibliotecas)
+- APIs do navegador: `localStorage`, `<dialog>`, `Intl.DateTimeFormat`, `Intl.Segmenter`, `Blob`
+- Git, GitHub e GitHub Pages
+- Figma ([layout original](https://www.figma.com/community/file/1195327109778210238))
+
+## 🙏 Créditos
+
+Projeto iniciado no **NLW Setup**, da [Rocketseat](https://www.rocketseat.com.br/). Layout base de Rocketseat no Figma. Reescrita e novas funcionalidades por [@jonasgm1](https://github.com/jonasgm1).
 
 ## :memo: Licença
 
 Esse projeto está sob a licença MIT.
-
----
